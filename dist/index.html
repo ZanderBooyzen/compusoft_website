@@ -192,6 +192,9 @@
       .contact-direct p { color: #596579; font-size: 15px; line-height: 1.7; }
       .contact-direct a { color: #155bb2; font-weight: 700; }
       .save-contact-card { position: fixed; z-index: 4; top: 102px; right: 20px; display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: center; gap: 14px; width: min(360px, calc(100vw - 40px)); padding: 16px; border: 1px solid #dce6ef; border-radius: 16px; background: rgba(255,255,255,.97); box-shadow: 0 12px 36px rgba(17,45,82,.2); backdrop-filter: blur(12px); }
+      @keyframes contact-card-nudge { 0%, 80%, 100% { transform: translateX(0) rotate(0); } 84% { transform: translateX(-6px) rotate(-1.2deg); } 88% { transform: translateX(6px) rotate(1.2deg); } 92% { transform: translateX(-4px) rotate(-.8deg); } 96% { transform: translateX(4px) rotate(.8deg); } }
+      .save-contact-card { animation: contact-card-nudge 5s ease-in-out infinite; }
+      @media (prefers-reduced-motion: reduce) { .save-contact-card { animation: none; } }
       .save-contact-card img { display: block; width: 116px; height: 116px; image-rendering: pixelated; }
       .save-contact-card h3 { margin: 0 0 6px; font-size: 18px; }
       .save-contact-card p { margin: 0 0 10px; color: #596579; font-size: 13px; line-height: 1.5; }
