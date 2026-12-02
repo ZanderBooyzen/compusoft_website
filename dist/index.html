@@ -75,7 +75,7 @@
       :root { color-scheme: light; font-family: "DM Sans", Arial, sans-serif; color: #111827; background: #fff; font-synthesis: none; scroll-behavior: smooth; }
       * { box-sizing: border-box; }
       body { position: relative; isolation: isolate; min-height: 100vh; margin: 0; background: #fff; }
-      .ghost-backdrop { position: fixed; z-index: 3; inset: 82px 0 0; display: grid; place-items: center; overflow: hidden; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s ease; }
+      .ghost-backdrop { position: fixed; z-index: 1; inset: 82px 0 0; display: grid; place-items: center; overflow: hidden; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s ease; }
       body.show-tower-backdrop .ghost-backdrop { opacity: 1; visibility: visible; }
       .ghost-backdrop img { display: block; width: min(62vw, 740px); max-height: 70vh; object-fit: contain; opacity: .12; mix-blend-mode: multiply; filter: grayscale(1) saturate(.65); mask-image: radial-gradient(ellipse at center, #000 18%, rgba(0,0,0,.76) 52%, transparent 78%); }
       main, footer { position: relative; z-index: 2; }
@@ -302,12 +302,13 @@
       .monthly-packages { background: #fff; }
       .package-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; border: 0; }
       .package-options legend { grid-column: 1 / -1; margin-bottom: 2px; color: #142b45; font-weight: 700; }
-      .package-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 220px; padding: 20px; border: 1px solid #dce6ef; border-radius: 16px; background: #fff; cursor: pointer; }
+      .package-choice { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 220px; padding: 20px; border: 1px solid #dce6ef; border-radius: 16px; background: #fff; cursor: pointer; }
       .package-choice:has(input:checked) { border-color: #1769cf; box-shadow: 0 0 0 2px rgba(23,105,207,.12); background: #f7faff; }
-      .package-choice input { width: 18px; height: 18px; margin: 0; accent-color: #1769cf; }
+      .package-choice input { position: absolute; top: 20px; right: 20px; width: 18px; height: 18px; margin: 0; accent-color: #1769cf; }
       .package-choice strong { color: #142b45; font: 700 20px "Manrope", Arial, sans-serif; }
       .package-choice span { color: #596579; font-size: 14px; line-height: 1.6; }
       .package-choice .package-quote { margin-top: auto; color: #155bb2; font-size: 13px; font-weight: 700; }
+      .package-choice .button { margin-top: auto; }
       .package-note { margin: 18px 0 0; color: #596579; font-size: 14px; line-height: 1.65; }
       @media (max-width: 760px) { .package-options { grid-template-columns: 1fr; } .package-choice { min-height: 0; } }
       .info-panel { max-width: 900px; padding: clamp(18px, 3vw, 26px); border: 1px solid #dce6ef; border-radius: 16px; background: #fff; }
