@@ -111,19 +111,23 @@ export default {
       const surname = cleanField(data.surname, 120);
       const email = cleanField(data.email, 200);
       const phone = cleanField(data.phone, 40);
+      const monthlyPackage = cleanField(data.monthlyPackage, 80);
       const message = cleanField(data.message, 3000);
+      const allowedPackages = new Set(['Home Essentials', 'Home Plus', 'Small Business Support']);
       if (!name || !message) return json({ error: 'Please provide your first name and describe the problem.' }, 400);
+      if (monthlyPackage && !allowedPackages.has(monthlyPackage)) return json({ error: 'Please select a valid monthly support package.' }, 400);
       if (!email && !phone) return json({ error: 'Please provide an email address or phone number.' }, 400);
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: 'Please enter a valid email address.' }, 400);
       if (phone && !/^[+()\d][+()\d .-]{5,39}$/.test(phone)) return json({ error: 'Please enter a valid phone number.' }, 400);
       if (!env.EMAIL) return json({ error: 'Email service is not configured.' }, 503);
 
       const now = new Date().toISOString();
+      const inquiryMessage = monthlyPackage ? `Monthly package requested: ${monthlyPackage}\n\n${message}` : message;
       if (env.DB) {
         try {
           await env.DB.prepare(`INSERT INTO inquiries (id, source, name, email, phone, topic, message, status, created_at, updated_at)
             VALUES (?, 'contact', ?, ?, ?, 'Website problem report', ?, 'new', ?, ?)`)
-            .bind(crypto.randomUUID(), [name, surname].filter(Boolean).join(' '), email, phone, message, now, now).run();
+            .bind(crypto.randomUUID(), [name, surname].filter(Boolean).join(' '), email, phone, inquiryMessage, now, now).run();
         } catch (error) {
           console.error(JSON.stringify({ message: 'Problem report could not be stored', error: error?.message || String(error) }));
           return json({ error: 'Your report could not be saved.' }, 503);
@@ -138,6 +142,7 @@ export default {
           ...(surname ? [`Surname: ${surname}`] : []),
           `Email: ${email || 'Not provided'}`,
           `Phone: ${phone || 'Not provided'}`,
+          ...(monthlyPackage ? [`Monthly package requested: ${monthlyPackage}`] : []),
           '',
           'Problem:',
           message,
@@ -147,7 +152,7 @@ export default {
           to: 'zanderbooyzen@gmail.com',
           subject: `Website problem report from ${[name, surname].filter(Boolean).join(' ').replace(/[\r\n]+/g, ' ')}`,
           text: details,
-          html: `<p>Problem reported through the CompuSoft website</p><p><strong>Name:</strong> ${escapeHtml(name)}<br>${surname ? `<strong>Surname:</strong> ${escapeHtml(surname)}<br>` : ''}<strong>Email:</strong> ${escapeHtml(email || 'Not provided')}<br><strong>Phone:</strong> ${escapeHtml(phone || 'Not provided')}</p><p><strong>Problem:</strong><br>${escapeHtml(message).replace(/\n/g, '<br>')}</p>`,
+          html: `<p>Problem reported through the CompuSoft website</p><p><strong>Name:</strong> ${escapeHtml(name)}<br>${surname ? `<strong>Surname:</strong> ${escapeHtml(surname)}<br>` : ''}<strong>Email:</strong> ${escapeHtml(email || 'Not provided')}<br><strong>Phone:</strong> ${escapeHtml(phone || 'Not provided')}${monthlyPackage ? `<br><strong>Monthly package requested:</strong> ${escapeHtml(monthlyPackage)}` : ''}</p><p><strong>Problem:</strong><br>${escapeHtml(message).replace(/\n/g, '<br>')}</p>`,
         };
         if (email) emailMessage.replyTo = email;
         await env.EMAIL.send(emailMessage);
