@@ -301,10 +301,8 @@
       .pricing-card .button { margin-top: 20px; }
       .monthly-packages { background: #fff; }
       .package-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; border: 0; }
-      .package-options legend { grid-column: 1 / -1; margin-bottom: 2px; color: #142b45; font-weight: 700; }
-      .package-choice { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 220px; padding: 20px; border: 1px solid #dce6ef; border-radius: 16px; background: #fff; cursor: pointer; }
+      .package-choice { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 220px; padding: 20px; border: 1px solid #dce6ef; border-radius: 16px; background: #fff; }
       .package-choice:has(input:checked) { border-color: #1769cf; box-shadow: 0 0 0 2px rgba(23,105,207,.12); background: #f7faff; }
-      .package-choice input { position: absolute; top: 20px; right: 20px; width: 18px; height: 18px; margin: 0; accent-color: #1769cf; }
       .package-choice strong { color: #142b45; font: 700 20px "Manrope", Arial, sans-serif; }
       .package-choice span { color: #596579; font-size: 14px; line-height: 1.6; }
       .package-choice .package-quote { margin-top: auto; color: #155bb2; font-size: 13px; font-weight: 700; }
@@ -417,11 +415,10 @@
       <section class="content monthly-packages" id="monthly-plans" aria-labelledby="monthly-plans-title">
         <div class="wrap">
           <div class="section-heading"><p class="eyebrow">Support options</p><h2 id="monthly-plans-title">Home help on demand. Ongoing plans for business.</h2><p>Home support is booked when you need it and quoted per request. Small businesses can enquire about an ongoing monthly support plan.</p></div>
-          <fieldset class="package-options">
-            <legend>Choose a support option</legend>
+          <div class="package-options">
             <article class="package-choice"><strong>Home Support</strong><span>On-demand help with PC and laptop problems, setup, software, Wi-Fi and maintenance. No subscription: describe what you need and get a quote before work begins.</span><a class="button button-secondary" href="#contact">Request a home support quote</a></article>
-            <label class="package-choice" for="package-business"><input id="package-business" type="radio" name="monthlyPackage" value="Small Business Support" form="help-form" /><strong>Small Business Monthly Support</strong><span>Ongoing remote support for a small business, including team PCs, software, Wi-Fi, networking and routine maintenance. No per-device or monthly minute limits.</span><span class="package-quote">R1,499 / month</span></label>
-          </fieldset>
+            <article class="package-choice"><input id="package-business" type="radio" name="monthlyPackage" value="Small Business Support" form="help-form" hidden /><strong>Small Business Monthly Support</strong><span>Ongoing remote support for a small business, including team PCs, software, Wi-Fi, networking and routine maintenance. No per-device or monthly minute limits.</span><span class="package-quote">R1,499 / month</span><a class="button button-secondary" id="business-plan-cta" href="#contact">Enquire about this plan</a></article>
+          </div>
           <p class="package-note">Monthly business support is remote during business hours. On-site visits, parts, software licences, major repairs or setup projects are quoted separately. We’ll agree the support scope with you before the plan starts.</p>
         </div>
       </section>
@@ -500,6 +497,11 @@
         setNavigationMode();
       }
       const mobileContactBar = document.getElementById("mobile-contact-bar");
+      const businessPlanCta = document.getElementById("business-plan-cta");
+      const businessPlanChoice = document.getElementById("package-business");
+      if (businessPlanCta && businessPlanChoice) {
+        businessPlanCta.addEventListener("click", () => { businessPlanChoice.checked = true; });
+      }
       const contactCard = [
         "BEGIN:VCARD", "VERSION:3.0", "N:;CompuSoft Computer Support;;;", "FN:CompuSoft Computer Support",
         "ORG:CompuSoft Computer Support", "EMAIL;TYPE=WORK:mail@compusoft.co.za",
