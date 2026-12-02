@@ -113,7 +113,7 @@ export default {
       const phone = cleanField(data.phone, 40);
       const monthlyPackage = cleanField(data.monthlyPackage, 80);
       const message = cleanField(data.message, 3000);
-      const allowedPackages = new Set(['Home Essentials', 'Home Plus', 'Small Business Support']);
+      const allowedPackages = new Set(['Small Business Support']);
       if (!name || !message) return json({ error: 'Please provide your first name and describe the problem.' }, 400);
       if (monthlyPackage && !allowedPackages.has(monthlyPackage)) return json({ error: 'Please select a valid monthly support package.' }, 400);
       if (!email && !phone) return json({ error: 'Please provide an email address or phone number.' }, 400);
