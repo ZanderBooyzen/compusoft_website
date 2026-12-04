@@ -191,12 +191,11 @@
       .contact-direct h3 { margin: 0 0 12px; font-size: 21px; }
       .contact-direct p { color: #596579; font-size: 15px; line-height: 1.7; }
       .contact-direct a { color: #155bb2; font-weight: 700; }
-      .save-contact-card { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 10px; width: min(270px, 25vw); margin: 0; padding: 8px; border: 1px solid #dce6ef; border-radius: 16px; background: #fff; box-shadow: 0 8px 24px rgba(17,45,82,.1); }
-      .save-contact-card img { display: block; width: 64px; height: 64px; image-rendering: pixelated; }
-      .save-contact-card h3 { margin: 0 0 4px; font-size: 13px; }
-      .save-contact-card p { margin: 0 0 5px; color: #596579; font-size: 10px; line-height: 1.35; }
-      .save-contact-card .button { min-height: 30px; padding: 6px 8px; font-size: 10px; }
-      @media (max-width: 760px) { .save-contact-card { width: min(220px, 36vw); grid-template-columns: 48px minmax(0, 1fr); } .save-contact-card img { width: 48px; height: 48px; } .save-contact-card p { display: none; } }
+      .floating-contact-qr { position: fixed; z-index: 4; top: 102px; right: 20px; display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: center; gap: 14px; width: min(360px, calc(100vw - 40px)); padding: 16px; border: 1px solid #dce6ef; border-radius: 16px; background: rgba(255,255,255,.97); box-shadow: 0 12px 36px rgba(17,45,82,.2); backdrop-filter: blur(12px); }
+      .floating-contact-qr img { display: block; width: 116px; height: 116px; image-rendering: pixelated; }
+      .floating-contact-qr h3 { margin: 0 0 6px; font-size: 18px; }
+      .floating-contact-qr p { margin: 0 0 10px; color: #596579; font-size: 13px; line-height: 1.5; }
+      @media (max-width: 760px) { .floating-contact-qr { display: none; } }
       .availability-hours { margin: 20px 0; padding: 15px 18px; border: 1px solid #dce6ef; border-radius: 12px; background: #fff; }
       .availability-hours h4 { margin: 0 0 7px; color: #142b45; font: 700 16px "Manrope", Arial, sans-serif; }
       .availability-hours dl { margin: 0; }
@@ -328,7 +327,6 @@
     <header class="site-header">
       <div class="wrap header-inner">
         <a class="brand" href="#home" aria-label="CompuSoft home"><img src="assets/compusoft-logo.webp" alt="" width="1086" height="288" /></a>
-        <aside class="save-contact-card" aria-label="Save CompuSoft contact details"><img src="assets/compusoft-contact-qr.png" alt="QR code to save CompuSoft contact details" width="144" height="144"><div><h3>Save my contact</h3><p>Scan with your phone to add CompuSoft to your contacts.</p><a class="button button-secondary" href="compusoft-contact.vcf" download>Download contact</a></div></aside>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">Menu</button>
         <nav id="main-navigation" aria-label="Main navigation">
           <a href="#services">Services</a>
@@ -341,6 +339,7 @@
         </nav>
       </div>
     </header>
+    <aside class="floating-contact-qr" aria-label="Save CompuSoft contact details"><img src="assets/compusoft-contact-qr.png" alt="CompuSoft contact QR code" width="144" height="144"><div><h3>Save my contact</h3><p>Scan with your phone to add CompuSoft to your contacts.</p><a class="button button-secondary" href="compusoft-contact.vcf" download>Download contact</a></div></aside>
     <main id="home" tabindex="-1">
       <section class="hero" aria-labelledby="hero-title">
         <div class="wrap hero-inner">
