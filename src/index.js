@@ -111,11 +111,14 @@ export default {
       const surname = cleanField(data.surname, 120);
       const email = cleanField(data.email, 200);
       const phone = cleanField(data.phone, 40);
+      const supportMethod = cleanField(data.supportMethod, 20);
       const monthlyPackage = cleanField(data.monthlyPackage, 80);
       const businessSize = cleanField(data.businessSize, 120);
       const message = cleanField(data.message, 3000);
       const allowedPackages = new Set(['Small Business Monthly Support']);
-      if (!name || !message) return json({ error: 'Please provide your first name and describe the problem.' }, 400);
+      const allowedSupportMethods = new Set(['', 'Remote', 'On-site']);
+      if (!name || !message) return json({ error: 'Please provide your name and describe the problem.' }, 400);
+      if (!allowedSupportMethods.has(supportMethod)) return json({ error: 'Please select a valid support method.' }, 400);
       if (monthlyPackage && !allowedPackages.has(monthlyPackage)) return json({ error: 'Please select a valid monthly support package.' }, 400);
       if (monthlyPackage && !businessSize) return json({ error: 'Please enter an approximate number of people or computers in your business.' }, 400);
       if (!email && !phone) return json({ error: 'Please provide an email address or phone number.' }, 400);
@@ -124,7 +127,11 @@ export default {
       if (!env.EMAIL) return json({ error: 'Email service is not configured.' }, 503);
 
       const now = new Date().toISOString();
-      const inquiryMessage = monthlyPackage ? `Monthly package requested: ${monthlyPackage}\nPeople or computers needing support: ${businessSize}\n\n${message}` : message;
+      const inquiryMessage = [
+        monthlyPackage ? `Monthly package requested: ${monthlyPackage}\nPeople or computers needing support: ${businessSize}` : '',
+        supportMethod ? `Preferred support method: ${supportMethod}` : '',
+        message,
+      ].filter(Boolean).join('\n\n');
       if (env.DB) {
         try {
           await env.DB.prepare(`INSERT INTO inquiries (id, source, name, email, phone, topic, message, status, created_at, updated_at)
@@ -144,6 +151,7 @@ export default {
           ...(surname ? [`Surname: ${surname}`] : []),
           `Email: ${email || 'Not provided'}`,
           `Phone: ${phone || 'Not provided'}`,
+          ...(supportMethod ? [`Preferred support method: ${supportMethod}`] : []),
           ...(monthlyPackage ? [`Monthly package requested: ${monthlyPackage}`] : []),
           ...(monthlyPackage ? [`People or computers needing support: ${businessSize}`] : []),
           '',
@@ -155,7 +163,7 @@ export default {
           to: 'zanderbooyzen@gmail.com',
           subject: `Website problem report from ${[name, surname].filter(Boolean).join(' ').replace(/[\r\n]+/g, ' ')}`,
           text: details,
-          html: `<p>Problem reported through the CompuSoft website</p><p><strong>Name:</strong> ${escapeHtml(name)}<br>${surname ? `<strong>Surname:</strong> ${escapeHtml(surname)}<br>` : ''}<strong>Email:</strong> ${escapeHtml(email || 'Not provided')}<br><strong>Phone:</strong> ${escapeHtml(phone || 'Not provided')}${monthlyPackage ? `<br><strong>Monthly package requested:</strong> ${escapeHtml(monthlyPackage)}<br><strong>People or computers needing support:</strong> ${escapeHtml(businessSize)}` : ''}</p><p><strong>Problem:</strong><br>${escapeHtml(message).replace(/\n/g, '<br>')}</p>`,
+          html: `<p>Problem reported through the CompuSoft website</p><p><strong>Name:</strong> ${escapeHtml(name)}<br>${surname ? `<strong>Surname:</strong> ${escapeHtml(surname)}<br>` : ''}<strong>Email:</strong> ${escapeHtml(email || 'Not provided')}<br><strong>Phone:</strong> ${escapeHtml(phone || 'Not provided')}${supportMethod ? `<br><strong>Preferred support method:</strong> ${escapeHtml(supportMethod)}` : ''}${monthlyPackage ? `<br><strong>Monthly package requested:</strong> ${escapeHtml(monthlyPackage)}<br><strong>People or computers needing support:</strong> ${escapeHtml(businessSize)}` : ''}</p><p><strong>Problem:</strong><br>${escapeHtml(message).replace(/\n/g, '<br>')}</p>`,
         };
         if (email) emailMessage.replyTo = email;
         await env.EMAIL.send(emailMessage);
@@ -169,9 +177,6 @@ export default {
     const assetResponse = await env.ASSETS.fetch(request);
     const headers = new Headers(assetResponse.headers);
     for (const [name, value] of Object.entries(securityHeaders())) headers.set(name, value);
-    if (url.pathname === '/styles.css') {
-      headers.set('Cache-Control', 'no-store, max-age=0');
-    }
     return new Response(assetResponse.body, { status: assetResponse.status, statusText: assetResponse.statusText, headers });
   },
 };
