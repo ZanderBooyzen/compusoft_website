@@ -111,17 +111,6 @@
                   "@type": "Offer",
                   "name": "New computer setup",
                   "description": "Starting at R425. Confirmed quote before work begins."
-                },
-                {
-                  "@type": "Offer",
-                  "name": "Unlimited Business IT Support",
-                  "description": "Unlimited covered remote support during posted business hours, with no fixed device limits, per-device fees or hourly charges for covered work.",
-                  "priceSpecification": {
-                    "@type": "UnitPriceSpecification",
-                    "price": "1499",
-                    "priceCurrency": "ZAR",
-                    "unitText": "month"
-                  }
                 }
               ]
             }
@@ -991,7 +980,7 @@
       .menu-toggle {
         display: none;
       }
-      @media (max-width: 1100px) {
+      @media (max-width: 1260px) {
         .header-inner {
           align-items: center;
           flex-wrap: wrap;
@@ -1669,6 +1658,61 @@
       .monthly-packages {
         background: transparent;
       }
+      .monthly-packages-promo {
+        background: #f5f8fc;
+      }
+      .business-promo-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 24px;
+        padding: 28px;
+        border: 1px solid #dce6ef;
+        border-left: 4px solid #1769cf;
+        border-radius: 16px;
+        background: linear-gradient(145deg, #fff, #f2f7fe);
+        box-shadow: 0 8px 24px rgba(17, 45, 82, 0.08);
+      }
+      .business-promo-card h2 {
+        margin: 0;
+        color: #142b45;
+        font: 800 clamp(26px, 3vw, 36px)/1.2 "Manrope", Arial, sans-serif;
+        letter-spacing: -0.035em;
+      }
+      .business-promo-lead {
+        margin: 10px 0 0;
+        color: #075fcb;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+      .business-promo-copy {
+        max-width: 720px;
+        margin: 8px 0 0;
+        color: #536779;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .business-promo-action {
+        display: grid;
+        justify-items: start;
+        gap: 12px;
+      }
+      .business-promo-price {
+        margin: 0;
+        color: #075fcb;
+        font: 800 clamp(22px, 2.4vw, 30px)/1.2 "Manrope", Arial, sans-serif;
+        white-space: nowrap;
+      }
+      @media (max-width: 760px) {
+        .business-promo-card {
+          grid-template-columns: 1fr;
+          padding: 20px;
+        }
+        .business-promo-price {
+          white-space: normal;
+        }
+      }
       .package-options {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1803,6 +1847,100 @@
         justify-content: flex-start;
         margin-top: 14px;
       }
+      .business-support-summary {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(220px, 0.55fr);
+        gap: 20px 28px;
+        align-items: center;
+        margin-bottom: 18px;
+        padding: 24px;
+        border: 1px solid #dce6ef;
+        border-left: 4px solid #1769cf;
+        border-radius: 16px;
+        background: linear-gradient(145deg, #f1f7ff, #fff 72%);
+        box-shadow: 0 8px 24px rgba(17, 45, 82, 0.06);
+      }
+      .business-support-value h3,
+      .business-support-benefits-heading {
+        margin: 0 0 8px;
+        color: #142b45;
+        font-size: 18px;
+      }
+      .business-support-value p {
+        margin: 0;
+        color: #536779;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .business-support-value p + p {
+        margin-top: 6px;
+      }
+      .business-support-starting-price {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 116px;
+        padding: 16px;
+        border-radius: 12px;
+        background: #fff;
+        text-align: center;
+      }
+      .business-support-starting-price span {
+        color: #536779;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .business-support-starting-price strong {
+        color: #075fcb;
+        font: 800 clamp(34px, 4.5vw, 48px)/1.1 "Manrope", Arial, sans-serif;
+        letter-spacing: -0.04em;
+      }
+      .business-support-benefits {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 20px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .business-support-features {
+        grid-column: 1 / -1;
+      }
+      .business-support-benefits li {
+        display: flex;
+        gap: 9px;
+        color: #45536a;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .business-support-benefits li::before {
+        flex: 0 0 auto;
+        color: #13834b;
+        content: "✓";
+        font-weight: 800;
+      }
+      .business-support-content {
+        display: grid;
+        gap: 16px;
+      }
+      .business-support-key-terms {
+        margin: 0;
+        color: #45536a;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .business-support-cta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 16px;
+      }
+      .business-support-cta .hint {
+        margin: 0;
+        color: #596579;
+        font-size: 13px;
+      }
       .package-options-business {
         grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
         align-items: stretch;
@@ -1840,6 +1978,128 @@
       .package-featured .package-scope {
         font-size: 14px;
       }
+      .business-tier-table-wrap {
+        width: 100%;
+        margin: 8px 0 0;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        border: 1px solid #dce6ef;
+        border-radius: 12px;
+        background: #fff;
+      }
+      .business-tier-table {
+        width: 100%;
+        min-width: 0;
+        border-collapse: collapse;
+        color: #45536a;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+      .business-tier-table caption {
+        padding: 11px 10px 8px;
+        color: #142b45;
+        font-size: 13px;
+        font-weight: 700;
+        text-align: left;
+      }
+      .business-tier-table th,
+      .business-tier-table td {
+        padding: 10px 8px;
+        border-bottom: 1px solid #e4ebf2;
+        text-align: left;
+        vertical-align: top;
+      }
+      .business-tier-table th {
+        background: #eef5fc;
+        color: #142b45;
+        font-size: 11px;
+      }
+      .business-tier-table td strong {
+        color: #142b45;
+        font-size: 13px;
+      }
+      .business-tier-table tbody tr:last-child td {
+        border-bottom: 0;
+      }
+      .business-tier-select {
+        display: block;
+        margin-top: 4px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .subscription-scope-wrap {
+        width: 100%;
+        overflow-x: auto;
+        border: 1px solid #dce6ef;
+        border-radius: 12px;
+        background: #fff;
+      }
+      .subscription-scope-table {
+        width: 100%;
+        border-collapse: collapse;
+        color: #596579;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .subscription-scope-table caption {
+        padding: 11px 12px 8px;
+        color: #142b45;
+        font-size: 13px;
+        font-weight: 700;
+        text-align: left;
+      }
+      .subscription-scope-table th,
+      .subscription-scope-table td {
+        width: 50%;
+        padding: 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .subscription-scope-table th {
+        background: #eef5fc;
+        color: #142b45;
+        font-size: 12px;
+      }
+      .subscription-scope-table td + td {
+        border-left: 1px solid #e4ebf2;
+      }
+      .subscription-scope-table .package-feature-list {
+        margin: 0;
+      }
+      .initial-it-assessment,
+      .subscription-terms,
+      .after-hours-support,
+      .support-availability {
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid #dce6ef;
+        border-left: 4px solid #1769cf;
+        border-radius: 12px;
+        background: #fff;
+      }
+      .initial-it-assessment h3,
+      .subscription-terms h3,
+      .after-hours-support h3,
+      .support-availability h3 {
+        margin: 0 0 8px;
+        color: #142b45;
+        font-size: 16px;
+      }
+      .initial-it-assessment p,
+      .subscription-terms p,
+      .after-hours-support p,
+      .support-availability p {
+        margin: 0;
+        color: #596579;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+      .initial-it-assessment p + p,
+      .subscription-terms p + p,
+      .after-hours-support p + p,
+      .support-availability p + p {
+        margin-top: 8px;
+      }
       .reason-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1852,6 +2112,105 @@
         display: none !important;
       }
       @media (max-width: 760px) {
+        .business-support-summary {
+          grid-template-columns: 1fr;
+          gap: 16px;
+          padding: 18px;
+        }
+        .business-support-starting-price {
+          align-items: flex-start;
+          min-height: auto;
+          text-align: left;
+        }
+        .business-support-benefits {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .business-support-cta {
+          align-items: stretch;
+          flex-direction: column;
+        }
+        .subscription-scope-table,
+        .subscription-scope-table tbody,
+        .subscription-scope-table tr,
+        .subscription-scope-table td {
+          display: block;
+          width: 100%;
+        }
+        .subscription-scope-table thead {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          padding: 0;
+          margin: -1px;
+          overflow: hidden;
+          clip: rect(0, 0, 0, 0);
+          white-space: nowrap;
+          border: 0;
+        }
+        .subscription-scope-table td + td {
+          border-top: 1px solid #e4ebf2;
+          border-left: 0;
+        }
+        .subscription-scope-table td::before {
+          display: block;
+          margin-bottom: 8px;
+          color: #142b45;
+          content: attr(data-label);
+          font-weight: 700;
+        }
+        .business-tier-table,
+        .business-tier-table tbody,
+        .business-tier-table tr,
+        .business-tier-table td {
+          display: block;
+          width: 100%;
+        }
+        .business-tier-table {
+          min-width: 0;
+        }
+        .business-tier-table thead {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          padding: 0;
+          margin: -1px;
+          overflow: hidden;
+          clip: rect(0, 0, 0, 0);
+          white-space: nowrap;
+          border: 0;
+        }
+        .business-tier-table tr {
+          padding: 9px 12px;
+          border-bottom: 1px solid #e4ebf2;
+        }
+        .business-tier-table tbody tr:last-child {
+          border-bottom: 0;
+        }
+        .business-tier-table td {
+          display: flex;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 5px 0;
+          border: 0;
+          text-align: right;
+        }
+        .business-tier-table td::before {
+          flex: 0 0 42%;
+          color: #142b45;
+          content: attr(data-label);
+          font-weight: 700;
+          text-align: left;
+        }
+        .business-tier-table td:first-child {
+          display: block;
+          padding-top: 0;
+          text-align: left;
+        }
+        .business-tier-table td:first-child::before {
+          display: block;
+          margin-bottom: 2px;
+        }
         .package-options {
           grid-template-columns: 1fr;
         }
@@ -1961,7 +2320,7 @@
           <nav id="main-navigation" aria-label="Main navigation">
             <a href="#services">Services</a>
             <a href="#pricing">Pricing</a>
-            <a href="#monthly-plans">Business support</a>
+            <a href="/monthly-packages/">Monthly Packages</a>
             <a href="#why-compusoft">Why CompuSoft</a>
             <a href="#how-it-works">How it works</a>
             <a href="#about">About</a>
@@ -2303,81 +2662,30 @@
             <p class="pricing-note">
               Hardware, replacement parts, software licences, subscriptions and travel are separate
               where applicable. I&rsquo;ll quote additional work and get your approval before starting.
-              The R1,499 business plan covers its listed remote support; exclusions are quoted separately.
+              For monthly remote business IT support, see the
+              <a href="/monthly-packages/">Monthly Packages page</a>.
             </p>
             <div class="pricing-actions">
               <a class="button button-secondary" href="#contact">Get IT Assistance</a>
             </div>
           </div>
         </section>
-        <section
-          class="content monthly-packages"
-          id="monthly-plans"
-          aria-labelledby="monthly-plans-title"
-        >
+        <section class="content monthly-packages-promo" id="monthly-plans" aria-labelledby="monthly-plans-title">
           <div class="wrap">
-            <div class="section-heading">
-              <p class="eyebrow">Monthly business support</p>
-              <h2 id="monthly-plans-title">UNLIMITED BUSINESS IT SUPPORT</h2>
-              <p>
-                One fixed monthly payment. Predictable IT support costs.
-              </p>
-            </div>
-            <div class="package-options package-options-business">
-              <article class="package-choice package-home">
-                <strong>Home IT Support</strong>
-                <p class="package-scope">
-                  Pay for help as needed at the published hourly or starting rates. I&rsquo;ll confirm
-                  the work and any travel cost before it begins.
+            <div class="business-promo-card">
+              <div>
+                <p class="eyebrow">CompuSoft Business Support</p>
+                <h2 id="monthly-plans-title">Monthly Business IT Support</h2>
+                <p class="business-promo-lead">Reliable IT support. Predictable monthly costs. Less digital drama.</p>
+                <p class="business-promo-copy">
+                  From solo professionals to growing teams, CompuSoft offers unlimited routine
+                  remote IT support packages designed specifically for businesses.
                 </p>
-                <a class="button button-secondary" href="#pricing">View home support prices</a>
-              </article>
-              <article class="package-choice package-featured">
-                <input
-                  id="package-business"
-                  type="radio"
-                  name="monthlyPackage"
-                  value="Small Business Monthly Support"
-                  form="help-form"
-                  hidden
-                /><span class="package-kicker">UNLIMITED REMOTE IT SUPPORT</span>
-                <strong class="package-price">R1,499<span>/month</span></strong>
-                <p class="package-scope">
-                  Unlimited remote support hours and requests for your subscribing business during
-                  normal business hours. There are no fixed device limits, per-device fees or extra
-                  hourly charges for covered remote assistance. I provide the support directly.
-                  There is no monthly hour allowance to track or roll over, and no usage limit for
-                  covered remote support during those hours.
-                </p>
-                <p class="package-group-title">Included in your monthly fee</p>
-                <ul class="package-feature-list">
-                  <li>Windows and software troubleshooting</li>
-                  <li>General computer maintenance and optimisation</li>
-                  <li>Wi-Fi and network troubleshooting</li>
-                  <li>Printer and peripheral troubleshooting</li>
-                  <li>Email and application support</li>
-                  <li>Routine system maintenance</li>
-                </ul>
-                <p class="package-scope">
-                  Support hours: Monday&ndash;Friday, 09:00&ndash;17:00; Saturday,
-                  09:00&ndash;12:00. Closed Sundays.
-                </p>
-                <p class="package-group-title">Not included in the monthly fee</p>
-                <ul class="package-feature-list">
-                  <li>On-site visits and travel expenses</li>
-                  <li>Hardware and replacement parts</li>
-                  <li>Software licences and subscriptions</li>
-                  <li>Major hardware repairs</li>
-                  <li>New installations and infrastructure projects</li>
-                </ul>
-                <p class="package-scope">
-                  I&rsquo;ll quote excluded work and any applicable travel separately, then get your
-                  agreement before starting.
-                </p>
-                <a class="button button-secondary" id="business-plan-cta" href="#contact"
-                  >Enquire About Business Support</a
-                >
-              </article>
+              </div>
+              <div class="business-promo-action">
+                <p class="business-promo-price" id="business-promo-price">From R699 per month</p>
+                <a class="button" href="/monthly-packages/">View Monthly Packages</a>
+              </div>
             </div>
           </div>
         </section>
@@ -2538,9 +2846,10 @@
               <details class="faq-item">
                 <summary>Can you support a small business?</summary>
                 <p class="faq-answer">
-                  Yes. I provide direct support for small businesses. The <a href="#monthly-plans">R1,499 monthly plan</a>
-                  covers its listed remote services during posted business hours; on-site visits and
-                  other exclusions are quoted separately.
+                  Yes. I provide direct remote and on-site support for businesses. Monthly packages
+                  are available for solo professionals and teams, with a custom quotation for larger
+                  support requirements. See the <a href="/monthly-packages/">Monthly Packages page</a>
+                  for the dedicated business subscription options.
                 </p>
               </details>
               <details class="faq-item">
@@ -2553,25 +2862,26 @@
               <details class="faq-item">
                 <summary>How much does support cost?</summary>
                 <p class="faq-answer">
-                  <a href="#pricing">Standard support rates</a> are listed above. The business
-                  subscription is <a href="#monthly-plans">R1,499 per month</a> for its listed
-                  covered remote support. I&rsquo;ll quote additional or excluded work before starting.
+                  <a href="#pricing">Standard support rates</a> are listed above. Monthly business
+                  subscription pricing and conditions are on the
+                  <a href="/monthly-packages/">Monthly Packages page</a>. I&rsquo;ll quote excluded
+                  work before starting.
                 </p>
               </details>
               <details class="faq-item">
                 <summary>When can I expect a reply?</summary>
                 <p class="faq-answer">
                   For new enquiries, I aim to reply within one business day during business hours.
-                  This is not a response-time guarantee for monthly-plan support.
+                  Monthly-plan requests are prioritised by urgency, business impact and technician
+                  availability. This is not a guaranteed immediate response or resolution time.
                 </p>
               </details>
               <details class="faq-item">
-                <summary>What are the monthly plan payment and cancellation terms?</summary>
+                <summary>What are the monthly package payment and cancellation terms?</summary>
                 <p class="faq-answer">
-                  The published plan price and support hours are shown above. Payment date, contract
-                  duration, cancellation arrangements, response-time expectations, how simultaneous
-                  requests are handled and after-hours assistance have not yet been published;
-                  I&rsquo;ll confirm these terms before a subscription starts.
+                  The <a href="/monthly-packages/">Monthly Packages page</a> explains the proposed
+                  subscription terms, assessment process, support scope and after-hours availability.
+                  These subscription conditions require legal review before publication.
                 </p>
               </details>
               <details class="faq-item">
@@ -2651,21 +2961,23 @@
                   ></label
                 >
                 <label for="problem"
-                  >Problem description <span>(required)</span
+                  >Support request details <span>(required)</span
                   ><textarea
                     id="problem"
                     name="problem"
                     required
                     maxlength="3000"
                     aria-describedby="problem-hint"
-                    placeholder="What&rsquo;s happening? Include the device and any error message you can see."
+                    placeholder="Describe the support you need, the issue, or your business setup."
                   ></textarea
                   ><span class="field-error" id="problem-error"
-                    >Describe the problem so I can help.</span
+                    >Describe the support you need so I can help.</span
                   ></label
                 >
                 <p class="hint" id="problem-hint">
-                  Please leave out passwords, one-time codes and banking details.
+                  For monthly business support packages, visit the
+                  <a href="/monthly-packages/">Monthly Packages page</a>. Please leave out passwords,
+                  one-time codes and banking details.
                 </p>
                 <label class="trap" aria-hidden="true"
                   >Leave this field empty<input name="website" tabindex="-1" autocomplete="off"
@@ -2678,20 +2990,6 @@
                     <option value="On-site">On-site</option>
                   </select></label
                 >
-                <label id="business-size-field" for="business-size" hidden
-                  >Approximate number of people or computers in your business?
-                  <span>(required for the monthly plan; no device limit applies)</span
-                  ><input
-                    id="business-size"
-                    name="businessSize"
-                    type="text"
-                    maxlength="120"
-                    placeholder="For example, 5 people or 8 computers"
-                  /><span class="field-error" id="business-size-error"
-                    >Enter an approximate number of people or computers.</span
-                  ></label
-                >
-
                 <button class="button" type="submit">Send my support request</button>
                 <p class="hint">
                   By sending this request, you&rsquo;re asking CompuSoft to use these details to respond.
@@ -2727,15 +3025,19 @@
                 <h4>Business hours</h4>
                 <dl>
                   <div>
-                    <dt>Monday&ndash;Friday</dt>
-                    <dd>09:00&ndash;17:00</dd>
+                    <dt>Monday - Friday</dt>
+                    <dd>09:00 - 17:00</dd>
                   </div>
                   <div>
                     <dt>Saturday</dt>
-                    <dd>09:00&ndash;12:00</dd>
+                    <dd>09:00 - 12:00</dd>
                   </div>
                   <div>
                     <dt>Sunday</dt>
+                    <dd>Closed</dd>
+                  </div>
+                  <div>
+                    <dt>Public Holidays</dt>
                     <dd>Closed</dd>
                   </div>
                 </dl>
@@ -2770,9 +3072,24 @@
       >
     </div>
     <script>
+      const businessPromoPrice = document.getElementById("business-promo-price");
+      if (businessPromoPrice) {
+        fetch("/assets/monthly-packages.json")
+          .then((response) => response.ok ? response.json() : Promise.reject())
+          .then((config) => {
+            const startingPrice = config.packages
+              .map((packageInfo) => packageInfo.price)
+              .filter((price) => Number.isSafeInteger(price) && price > 0)
+              .reduce((lowest, price) => Math.min(lowest, price), Number.POSITIVE_INFINITY);
+            if (Number.isFinite(startingPrice)) {
+              businessPromoPrice.textContent = `From R${startingPrice.toLocaleString("en-US")} per month`;
+            }
+          })
+          .catch(() => {});
+      }
       const menuToggle = document.getElementById("menu-toggle");
       const mainNavigation = document.getElementById("main-navigation");
-      const compactNavigation = window.matchMedia("(max-width: 1100px)");
+      const compactNavigation = window.matchMedia("(max-width: 1260px)");
       const setNavigationMode = () => {
         if (!menuToggle || !mainNavigation) return;
         if (compactNavigation.matches) {
@@ -2800,26 +3117,6 @@
         setNavigationMode();
       }
       const mobileContactBar = document.getElementById("mobile-contact-bar");
-      const businessPlanCta = document.getElementById("business-plan-cta");
-      const businessPlanChoice = document.getElementById("package-business");
-      const businessSizeField = document.getElementById("business-size-field");
-      const businessSizeInput = document.getElementById("business-size");
-      const syncBusinessPlanFields = () => {
-        const selected = businessPlanChoice?.checked === true;
-        if (businessSizeField) businessSizeField.hidden = !selected;
-        if (businessSizeInput) {
-          businessSizeInput.required = selected;
-          businessSizeInput.setAttribute("aria-required", String(selected));
-        }
-      };
-      if (businessPlanCta && businessPlanChoice) {
-        businessPlanCta.addEventListener("click", () => {
-          businessPlanChoice.checked = true;
-          syncBusinessPlanFields();
-        });
-      }
-      businessPlanChoice?.addEventListener("change", syncBusinessPlanFields);
-      syncBusinessPlanFields();
       const mobileBarHideTargets = [
         document.querySelector(".hero"),
         document.getElementById("pricing"),
@@ -2853,8 +3150,6 @@
         const email = String(form.get("email") || "").trim();
         const phone = String(form.get("phone") || "").trim();
         const supportMethod = String(form.get("supportMethod") || "").trim();
-        const monthlyPackage = String(form.get("monthlyPackage") || "").trim();
-        const businessSize = String(form.get("businessSize") || "").trim();
         const problem = String(form.get("problem") || "").trim();
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         const phonePattern = /^[+()\d][+()\d .-]{5,39}$/;
@@ -2863,7 +3158,6 @@
           phone: document.getElementById("phone"),
           email: document.getElementById("email"),
           problem: document.getElementById("problem"),
-          businessSize: businessSizeInput,
         };
         const clearErrors = () =>
           Object.values(fields).forEach((field) => {
@@ -2913,16 +3207,8 @@
           showFieldError(fields.phone, "Please enter a valid phone number.", "phone-error");
           return;
         }
-        if (monthlyPackage && !businessSize) {
-          showFieldError(
-            fields.businessSize,
-            "Please enter an approximate number of people or computers in your business.",
-            "business-size-error",
-          );
-          return;
-        }
         if (!problem) {
-          showFieldError(fields.problem, "Please describe the problem.", "problem-error");
+          showFieldError(fields.problem, "Please describe the support you need.", "problem-error");
           return;
         }
         button.disabled = true;
@@ -2938,8 +3224,6 @@
               email,
               phone,
               supportMethod,
-              monthlyPackage,
-              businessSize,
               message: problem,
               website: String(form.get("website") || "").trim(),
             }),
@@ -2948,12 +3232,8 @@
           if (!response.ok || result.ok !== true)
             throw new Error(result.error || "Your request could not be sent.");
           formElement.reset();
-          if (businessPlanChoice) businessPlanChoice.checked = false;
-          syncBusinessPlanFields();
           status.dataset.state = "success";
-          status.textContent = monthlyPackage
-            ? `Thanks. Your ${monthlyPackage} enquiry has been sent. I’ll get in touch to confirm your setup and package start.`
-            : "Thanks. Your support request has been sent. I’ll get in touch to discuss the next step.";
+          status.textContent = "Thanks. Your support request has been sent. I’ll get in touch to discuss the next step.";
         } catch (error) {
           const message =
             error instanceof TypeError ? "Your request could not reach the server." : error.message;

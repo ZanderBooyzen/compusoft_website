@@ -112,15 +112,10 @@ export default {
       const email = cleanField(data.email, 200);
       const phone = cleanField(data.phone, 40);
       const supportMethod = cleanField(data.supportMethod, 20);
-      const monthlyPackage = cleanField(data.monthlyPackage, 80);
-      const businessSize = cleanField(data.businessSize, 120);
       const message = cleanField(data.message, 3000);
-      const allowedPackages = new Set(['Small Business Monthly Support']);
       const allowedSupportMethods = new Set(['', 'Remote', 'On-site']);
-      if (!name || !message) return json({ error: 'Please provide your name and describe the problem.' }, 400);
+      if (!name || !message) return json({ error: 'Please provide your name and describe how I can help.' }, 400);
       if (!allowedSupportMethods.has(supportMethod)) return json({ error: 'Please select a valid support method.' }, 400);
-      if (monthlyPackage && !allowedPackages.has(monthlyPackage)) return json({ error: 'Please select a valid monthly support package.' }, 400);
-      if (monthlyPackage && !businessSize) return json({ error: 'Please enter an approximate number of people or computers in your business.' }, 400);
       if (!email && !phone) return json({ error: 'Please provide an email address or phone number.' }, 400);
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: 'Please enter a valid email address.' }, 400);
       if (phone && !/^[+()\d][+()\d .-]{5,39}$/.test(phone)) return json({ error: 'Please enter a valid phone number.' }, 400);
@@ -128,48 +123,45 @@ export default {
 
       const now = new Date().toISOString();
       const inquiryMessage = [
-        monthlyPackage ? `Monthly package requested: ${monthlyPackage}\nPeople or computers needing support: ${businessSize}` : '',
         supportMethod ? `Preferred support method: ${supportMethod}` : '',
         message,
       ].filter(Boolean).join('\n\n');
       if (env.DB) {
         try {
           await env.DB.prepare(`INSERT INTO inquiries (id, source, name, email, phone, topic, message, status, created_at, updated_at)
-            VALUES (?, 'contact', ?, ?, ?, 'Website problem report', ?, 'new', ?, ?)`)
+            VALUES (?, 'contact', ?, ?, ?, 'Website support enquiry', ?, 'new', ?, ?)`)
             .bind(crypto.randomUUID(), [name, surname].filter(Boolean).join(' '), email, phone, inquiryMessage, now, now).run();
         } catch (error) {
-          console.error(JSON.stringify({ message: 'Problem report could not be stored', error: error?.message || String(error) }));
-          return json({ error: 'Your report could not be saved.' }, 503);
+          console.error(JSON.stringify({ message: 'Support enquiry could not be stored', error: error?.message || String(error) }));
+          return json({ error: 'Your enquiry could not be saved.' }, 503);
         }
       }
 
       try {
         const details = [
-          'Problem reported through the CompuSoft website',
+          'Support enquiry received through the CompuSoft website',
           '',
           `Name: ${name}`,
           ...(surname ? [`Surname: ${surname}`] : []),
           `Email: ${email || 'Not provided'}`,
           `Phone: ${phone || 'Not provided'}`,
           ...(supportMethod ? [`Preferred support method: ${supportMethod}`] : []),
-          ...(monthlyPackage ? [`Monthly package requested: ${monthlyPackage}`] : []),
-          ...(monthlyPackage ? [`People or computers needing support: ${businessSize}`] : []),
           '',
-          'Problem:',
+          'Support request details:',
           message,
         ].join('\n');
         const emailMessage = {
           from: 'mail@compusoft.co.za',
           to: 'zanderbooyzen@gmail.com',
-          subject: `Website problem report from ${[name, surname].filter(Boolean).join(' ').replace(/[\r\n]+/g, ' ')}`,
+          subject: `Website support enquiry from ${[name, surname].filter(Boolean).join(' ').replace(/[\r\n]+/g, ' ')}`,
           text: details,
-          html: `<p>Problem reported through the CompuSoft website</p><p><strong>Name:</strong> ${escapeHtml(name)}<br>${surname ? `<strong>Surname:</strong> ${escapeHtml(surname)}<br>` : ''}<strong>Email:</strong> ${escapeHtml(email || 'Not provided')}<br><strong>Phone:</strong> ${escapeHtml(phone || 'Not provided')}${supportMethod ? `<br><strong>Preferred support method:</strong> ${escapeHtml(supportMethod)}` : ''}${monthlyPackage ? `<br><strong>Monthly package requested:</strong> ${escapeHtml(monthlyPackage)}<br><strong>People or computers needing support:</strong> ${escapeHtml(businessSize)}` : ''}</p><p><strong>Problem:</strong><br>${escapeHtml(message).replace(/\n/g, '<br>')}</p>`,
+          html: `<p>Support enquiry received through the CompuSoft website</p><p><strong>Name:</strong> ${escapeHtml(name)}<br>${surname ? `<strong>Surname:</strong> ${escapeHtml(surname)}<br>` : ''}<strong>Email:</strong> ${escapeHtml(email || 'Not provided')}<br><strong>Phone:</strong> ${escapeHtml(phone || 'Not provided')}${supportMethod ? `<br><strong>Preferred support method:</strong> ${escapeHtml(supportMethod)}` : ''}</p><p><strong>Support request details:</strong><br>${escapeHtml(message).replace(/\n/g, '<br>')}</p>`,
         };
         if (email) emailMessage.replyTo = email;
         await env.EMAIL.send(emailMessage);
         return json({ ok: true });
       } catch (error) {
-        console.error('Problem report email failed:', error?.code || error?.message || error);
+        console.error('Support enquiry email failed:', error?.code || error?.message || error);
         return json({ error: 'Email could not be sent right now.' }, 500);
       }
     }

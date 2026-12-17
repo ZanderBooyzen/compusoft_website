@@ -1,0 +1,81 @@
+{
+  "whatsappNumber": "27820593491",
+  "packages": [
+    {
+      "id": "business-01",
+      "name": "Business 01",
+      "users": "1 supported user",
+      "price": 699,
+      "supportHours": "Unlimited",
+      "description": "Running the show on your own? When technology starts setting traps, you shouldn't have to fight back alone.",
+      "icon": "solo-workstation"
+    },
+    {
+      "id": "business-02",
+      "name": "Business 02",
+      "users": "2 - 5 supported users",
+      "price": 1499,
+      "supportHours": "Unlimited",
+      "description": "For small teams moving at full speed, with the occasional curious employee clicking something they probably shouldn't.",
+      "icon": "curious-cursor"
+    },
+    {
+      "id": "business-03",
+      "name": "Business 03",
+      "users": "6 - 10 supported users",
+      "price": 2499,
+      "supportHours": "Unlimited",
+      "description": "The good news is your business is growing. The bad news is technology sometimes has other plans. I'll take care of the buggy bits.",
+      "icon": "buggy-chip"
+    },
+    {
+      "id": "business-04",
+      "name": "Business 04",
+      "users": "11 - 15 supported users",
+      "price": 3499,
+      "supportHours": "Unlimited",
+      "description": "One technician to support them all, one technician to find them, one technician to troubleshoot them all and keep your systems running.",
+      "icon": "network-pings"
+    },
+    {
+      "id": "business-05",
+      "name": "Business 05",
+      "users": "16 - 20 supported users",
+      "price": 4499,
+      "supportHours": "Unlimited",
+      "description": "When computers start slowing down, fans start screaming and applications stop responding, it's time to restore some peace and quiet.",
+      "icon": "quiet-memory"
+    },
+    {
+      "id": "custom-business",
+      "name": "Custom Business",
+      "users": "21+ supported users",
+      "price": null,
+      "supportHours": "By agreement",
+      "description": "Your mission, should you choose to accept it, is to run your business. Leave the complicated IT challenges to me.",
+      "icon": "mission-signal"
+    }
+  ],
+  "terms": {
+    "initialPeriodMonths": 3,
+    "continuesMonthToMonth": true,
+    "monthlyPaymentsInAdvance": true,
+    "cancellationNoticeDays": 30,
+    "subjectToApplicableLegislation": true,
+    "supportForRegisteredUsers": true,
+    "assessmentBeforeActivation": true,
+    "userCountChangesMayChangePackage": true
+  },
+  "businessHours": [
+    { "period": "Monday - Friday", "hours": "09:00 - 17:00" },
+    { "period": "Saturday", "hours": "09:00 - 12:00" },
+    { "period": "Sunday", "hours": "Closed" },
+    { "period": "Public Holidays", "hours": "Closed" }
+  ],
+  "afterHoursRates": [
+    { "period": "Normal business hours", "rate": "Included in subscription for listed routine services" },
+    { "period": "Weekdays outside normal business hours", "rate": "R450 per hour" },
+    { "period": "Saturday after 12:00", "rate": "R450 per hour" },
+    { "period": "Sundays and public holidays", "rate": "R600 per hour" }
+  ]
+}
