@@ -1693,6 +1693,28 @@
         font-size: 14px;
         line-height: 1.6;
       }
+      .business-promo-benefits {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px 18px;
+        margin: 12px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .business-promo-benefits li {
+        position: relative;
+        padding-left: 18px;
+        color: #45536a;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .business-promo-benefits li::before {
+        position: absolute;
+        left: 0;
+        color: #13834b;
+        content: "✓";
+        font-weight: 800;
+      }
       .business-promo-action {
         display: grid;
         justify-items: start;
@@ -1708,6 +1730,9 @@
         .business-promo-card {
           grid-template-columns: 1fr;
           padding: 20px;
+        }
+        .business-promo-benefits {
+          grid-template-columns: 1fr;
         }
         .business-promo-price {
           white-space: normal;
@@ -2676,11 +2701,18 @@
               <div>
                 <p class="eyebrow">CompuSoft Business Support</p>
                 <h2 id="monthly-plans-title">Monthly Business IT Support</h2>
-                <p class="business-promo-lead">Reliable IT support. Predictable monthly costs. Less digital drama.</p>
+                <p class="business-promo-lead">Professional IT assistance. Predictable monthly costs.</p>
                 <p class="business-promo-copy">
-                  From solo professionals to growing teams, CompuSoft offers unlimited routine
-                  remote IT support packages designed specifically for businesses.
+                  Flexible remote IT support packages designed around the size and technical
+                  requirements of your business.
                 </p>
+                <ul class="business-promo-benefits">
+                  <li>Dedicated monthly remote support hours</li>
+                  <li>Packages based on business size</li>
+                  <li>Professional technical assistance</li>
+                  <li>Predictable monthly IT expenses</li>
+                  <li>Flexible package upgrades</li>
+                </ul>
               </div>
               <div class="business-promo-action">
                 <p class="business-promo-price" id="business-promo-price">From R699 per month</p>

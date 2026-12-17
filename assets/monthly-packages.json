@@ -4,58 +4,65 @@
     {
       "id": "business-01",
       "name": "Business 01",
-      "users": "1 supported user",
+      "users": "1",
       "price": 699,
-      "supportHours": "Unlimited",
-      "description": "Running the show on your own? When technology starts setting traps, you shouldn't have to fight back alone.",
-      "icon": "solo-workstation"
+      "monthlyRemoteHours": 3,
+      "description": "Designed for independent professionals, sole proprietors and single-user businesses requiring reliable IT assistance."
     },
     {
       "id": "business-02",
       "name": "Business 02",
-      "users": "2 - 5 supported users",
+      "users": "2 - 5",
       "price": 1499,
-      "supportHours": "Unlimited",
-      "description": "For small teams moving at full speed, with the occasional curious employee clicking something they probably shouldn't.",
-      "icon": "curious-cursor"
+      "monthlyRemoteHours": 6,
+      "description": "Designed for small businesses requiring reliable day-to-day technical support and routine maintenance."
     },
     {
       "id": "business-03",
       "name": "Business 03",
-      "users": "6 - 10 supported users",
+      "users": "6 - 10",
       "price": 2499,
-      "supportHours": "Unlimited",
-      "description": "The good news is your business is growing. The bad news is technology sometimes has other plans. I'll take care of the buggy bits.",
-      "icon": "buggy-chip"
+      "monthlyRemoteHours": 12,
+      "description": "Designed for businesses requiring ongoing technical assistance across multiple users and computers."
     },
     {
       "id": "business-04",
       "name": "Business 04",
-      "users": "11 - 15 supported users",
+      "users": "11 - 15",
       "price": 3499,
-      "supportHours": "Unlimited",
-      "description": "One technician to support them all, one technician to find them, one technician to troubleshoot them all and keep your systems running.",
-      "icon": "network-pings"
+      "monthlyRemoteHours": 18,
+      "description": "Designed for growing businesses with increasing IT support and maintenance requirements."
     },
     {
       "id": "business-05",
       "name": "Business 05",
-      "users": "16 - 20 supported users",
+      "users": "16 - 20",
       "price": 4499,
-      "supportHours": "Unlimited",
-      "description": "When computers start slowing down, fans start screaming and applications stop responding, it's time to restore some peace and quiet.",
-      "icon": "quiet-memory"
+      "monthlyRemoteHours": 24,
+      "description": "Designed for larger teams requiring regular technical assistance and ongoing IT support."
     },
     {
-      "id": "custom-business",
-      "name": "Custom Business",
-      "users": "21+ supported users",
+      "id": "business-custom",
+      "name": "Business Custom",
+      "users": "21+",
       "price": null,
-      "supportHours": "By agreement",
-      "description": "Your mission, should you choose to accept it, is to run your business. Leave the complicated IT challenges to me.",
-      "icon": "mission-signal"
+      "monthlyRemoteHours": null,
+      "hoursByAgreement": true,
+      "description": "A customised monthly IT support solution based on your business size, infrastructure and specific technical requirements."
     }
   ],
+  "supportAllocation": {
+    "sharedByRegisteredUsers": true,
+    "timeTrackingIncrementMinutes": 15,
+    "routineTroubleshootingAndMaintenanceCounts": true,
+    "unusedHoursCarryOver": false,
+    "appliesDuringNormalBusinessHours": true,
+    "notifyBeforeAllocationExceeded": true,
+    "approvalRequiredBeforeAdditionalWork": true,
+    "additionalRemoteRatePerHour": 175,
+    "additionalRemoteBillingIncrementMinutes": 30,
+    "packageUpgradeAvailable": true
+  },
   "terms": {
     "initialPeriodMonths": 3,
     "continuesMonthToMonth": true,
@@ -64,18 +71,14 @@
     "subjectToApplicableLegislation": true,
     "supportForRegisteredUsers": true,
     "assessmentBeforeActivation": true,
-    "userCountChangesMayChangePackage": true
+    "userCountChangesMayChangePackage": true,
+    "acceptanceSubjectToCapacity": true,
+    "provisionalUntilApprovedAndLegallyReviewed": true
   },
   "businessHours": [
     { "period": "Monday - Friday", "hours": "09:00 - 17:00" },
     { "period": "Saturday", "hours": "09:00 - 12:00" },
     { "period": "Sunday", "hours": "Closed" },
     { "period": "Public Holidays", "hours": "Closed" }
-  ],
-  "afterHoursRates": [
-    { "period": "Normal business hours", "rate": "Included in subscription for listed routine services" },
-    { "period": "Weekdays outside normal business hours", "rate": "R450 per hour" },
-    { "period": "Saturday after 12:00", "rate": "R450 per hour" },
-    { "period": "Sundays and public holidays", "rate": "R600 per hour" }
   ]
 }

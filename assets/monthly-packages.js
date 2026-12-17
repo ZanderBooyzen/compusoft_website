@@ -1,15 +1,6 @@
 (() => {
   const configUrl = "/assets/monthly-packages.json";
-  const whatsappNumber = "27820593491";
   const formatRand = (price) => `R${price.toLocaleString("en-US")}`;
-  const icons = {
-    "solo-workstation": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="7" width="30" height="23" rx="3"/><path d="M15 38h10m-5-8v8m15-18 2.2 2.2L43 17.5"/><path d="M38 8.5 39.2 12l3.3 1.2-3.3 1.2L38 18l-1.2-3.6-3.3-1.2 3.3-1.2L38 8.5Z"/></svg>',
-    "curious-cursor": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 14h12M4 21h10M9 28h8"/><circle cx="29" cy="19" r="9"/><path d="m35.5 25.5 7 7M26 19h6m-3-3v6"/><path d="m19 35 5-3 4 5 2-1-2-7"/></svg>',
-    "buggy-chip": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="13" y="13" width="22" height="22" rx="4"/><path d="M19 5v8m10-8v8m-10 22v8m10-8v8M5 19h8m-8 10h8m22-10h8m-8 10h8"/><circle cx="24" cy="24" r="4"/><path d="m20 21-3-3m11 3 3-3m-11 9-3 3m11-3 3 3"/></svg>',
-    "network-pings": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="5"/><circle cx="9" cy="10" r="3"/><circle cx="39" cy="10" r="3"/><circle cx="9" cy="38" r="3"/><circle cx="39" cy="38" r="3"/><path d="m13 13 7 7m15-7-7 7m-15 15 7-7m15 7-7-7"/><path d="M19 24h-5m20 0h-5m-5-5v-5m0 20v-5"/></svg>',
-    "quiet-memory": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="13" width="34" height="22" rx="4"/><path d="M13 19h5v10h-5zm9 0h5v10h-5zm9 0h5v10h-5zM13 8v5m8-5v5m8-5v5m8-5v5M13 35v5m8-5v5m8-5v5m8-5v5"/><path d="m5 6 38 36"/></svg>',
-    "mission-signal": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M27 7c6 2 11 7 13 13L26 34l-12-12L27 7Z"/><path d="m14 22-7 2 10 4m9 6-2 7-4-10"/><circle cx="29" cy="18" r="3"/><path d="M8 39c2-5 5-8 10-10"/><path d="M8 8h8m-4-4v8"/></svg>'
-  };
 
   const makeElement = (tag, className, text) => {
     const node = document.createElement(tag);
@@ -18,36 +9,27 @@
     return node;
   };
 
-  const makeWhatsAppUrl = (message) =>
-    `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+  const makeWhatsAppUrl = (number, message) =>
+    `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 
   const packageMessage = (packageInfo) => {
     if (packageInfo.price === null) {
-      return `Hi, I'm interested in the ${packageInfo.name} package. I'd like to discuss my business's IT support requirements and obtain a customised quotation. Business size (number of users): [please add]. General IT support requirements: [please briefly describe].`;
+      return "Hi, I'm interested in the Business Custom monthly IT support package. I'd like to discuss my business's technical requirements and obtain a customised quotation.";
     }
-    const formattedPrice = formatRand(packageInfo.price);
-    return `Hi, I'm interested in ${packageInfo.name} monthly business IT support package at ${formattedPrice} per month. Please provide more information about getting started.`;
+    const userLabel = packageInfo.users === "1" ? "1 user" : `${packageInfo.users} users`;
+    return `Hi, I'm interested in the ${packageInfo.name} monthly IT support package at ${formatRand(packageInfo.price)} per month, which includes ${packageInfo.monthlyRemoteHours} hours of remote support for ${userLabel}. Please provide more information about getting started.`;
   };
 
-  const addIcon = (target, iconName) => {
-    const icon = document.createElement("span");
-    icon.className = "package-icon";
-    icon.innerHTML = icons[iconName] || icons["solo-workstation"];
-    target.append(icon);
-  };
-
-  const renderPackageCard = (packageInfo) => {
+  const renderPackageCard = (packageInfo, whatsappNumber) => {
     const card = makeElement("article", "package-card");
     card.id = `package-${packageInfo.id}`;
 
     const heading = makeElement("div", "package-heading");
-    addIcon(heading, packageInfo.icon);
-    const titleBlock = makeElement("div", "package-title-block");
-    titleBlock.append(
+    const users = packageInfo.users === "1" ? "1 supported user" : `${packageInfo.users} supported users`;
+    heading.append(
       makeElement("h3", "package-name", packageInfo.name),
-      makeElement("p", "package-users", packageInfo.users),
+      makeElement("p", "package-users", users),
     );
-    heading.append(titleBlock);
 
     const price = makeElement("p", "package-price");
     if (packageInfo.price === null) {
@@ -62,12 +44,14 @@
     const description = makeElement("p", "package-description", packageInfo.description);
     const support = makeElement("p", "package-support");
     support.append(
-      makeElement("span", "", "Remote support hours"),
-      makeElement("strong", "", packageInfo.supportHours),
+      makeElement("span", "", "Included monthly remote support"),
+      makeElement("strong", "", packageInfo.monthlyRemoteHours === null
+        ? "By agreement"
+        : `${packageInfo.monthlyRemoteHours} hours per month`),
     );
 
     const enquiry = makeElement("a", "button package-enquiry");
-    enquiry.href = makeWhatsAppUrl(packageMessage(packageInfo));
+    enquiry.href = makeWhatsAppUrl(whatsappNumber, packageMessage(packageInfo));
     enquiry.target = "_blank";
     enquiry.rel = "noopener noreferrer";
     enquiry.textContent = packageInfo.price === null ? "Request a Custom Quote" : "Enquire About This Package";
@@ -77,44 +61,106 @@
     return card;
   };
 
-  const renderTerms = (terms) => {
-    const lines = [
-      `Initial ${terms.initialPeriodMonths}-month subscription period.`,
-      terms.continuesMonthToMonth ? "Month-to-month subscription thereafter." : "Subscription continuation is agreed separately.",
-      terms.monthlyPaymentsInAdvance ? "Monthly payments are made in advance." : "Payment timing is agreed separately.",
-      `Cancellation requires ${terms.cancellationNoticeDays} days' written notice${terms.subjectToApplicableLegislation ? " and remains subject to applicable legislation" : ""}.`,
-      terms.supportForRegisteredUsers ? "Routine remote support is for registered business users during normal business hours." : "Support user scope is agreed separately.",
-      "Additional services are quoted separately and require approval before work begins.",
-      terms.assessmentBeforeActivation ? "Subscription activation is subject to an initial IT assessment." : "An initial IT assessment is optional.",
-      terms.userCountChangesMayChangePackage ? "Changes to supported user numbers may require a different package." : "Package changes are agreed individually."
-    ];
-    const list = document.getElementById("subscription-terms-list");
+  const renderComparison = (packages) => {
+    const tbody = document.getElementById("package-comparison-body");
+    if (!tbody) return;
+    packages.forEach((packageInfo) => {
+      const row = document.createElement("tr");
+      const packageCell = makeElement("th", "", packageInfo.name);
+      packageCell.scope = "row";
+      row.append(packageCell);
+
+      const hours = packageInfo.monthlyRemoteHours === null
+        ? "By agreement"
+        : `${packageInfo.monthlyRemoteHours} hours`;
+      const price = packageInfo.price === null ? "Custom quotation" : formatRand(packageInfo.price);
+      [packageInfo.users, hours, price].forEach((value, index) => {
+        const cell = makeElement("td", "", value);
+        cell.dataset.label = ["Users", "Remote hours", "Monthly price"][index];
+        row.append(cell);
+      });
+      tbody.append(row);
+    });
+    document.getElementById("package-comparison")?.setAttribute("aria-busy", "false");
+  };
+
+  const renderAllocation = (allocation) => {
+    const list = document.getElementById("support-allocation-list");
     if (!list) return;
+    const lines = [
+      "Remote support hours are allocated monthly according to the selected package.",
+      allocation.sharedByRegisteredUsers
+        ? "Included hours are shared among the registered users within your business."
+        : "Included hours are assigned to users as agreed during setup.",
+      `Remote support time is recorded in ${allocation.timeTrackingIncrementMinutes}-minute increments.`,
+      allocation.routineTroubleshootingAndMaintenanceCounts
+        ? "Routine remote troubleshooting and maintenance count towards the monthly allocation."
+        : "Routine remote troubleshooting and maintenance are included separately.",
+      allocation.unusedHoursCarryOver
+        ? "Unused support hours carry over to the next month."
+        : "Unused support hours do not carry over to subsequent months.",
+      allocation.appliesDuringNormalBusinessHours
+        ? "Included support hours apply during normal business hours."
+        : "Support hours apply at the times agreed for the package.",
+      allocation.notifyBeforeAllocationExceeded
+        ? "I will notify you before your monthly allocation is exceeded."
+        : "I will advise you when the monthly allocation is reached.",
+      allocation.approvalRequiredBeforeAdditionalWork
+        ? "Additional charges and work must be approved before chargeable support continues."
+        : "Additional support is arranged according to the agreed service terms.",
+      `Additional remote support is charged at the published standard rate of ${formatRand(allocation.additionalRemoteRatePerHour)} per hour, billed in ${allocation.additionalRemoteBillingIncrementMinutes}-minute increments. I will confirm the charge with you before work commences.`,
+      allocation.packageUpgradeAvailable
+        ? "You may request an upgrade to a larger package as your support requirements increase."
+        : "Package changes are assessed individually."
+    ];
     lines.forEach((line) => list.append(makeElement("li", "", line)));
   };
 
-  const renderHours = (businessHours, rates) => {
-    const hoursTarget = document.getElementById("business-hours-list");
-    const ratesTarget = document.getElementById("after-hours-rates");
+  const renderTerms = (terms, allocation) => {
+    const lines = [
+      `Initial ${terms.initialPeriodMonths}-month subscription period.`,
+      terms.continuesMonthToMonth ? "Month-to-month subscription thereafter." : "Subscription continuation is agreed separately.",
+      terms.monthlyPaymentsInAdvance ? "Monthly subscriptions are payable in advance." : "Payment timing is agreed separately.",
+      `Cancellation is subject to ${terms.cancellationNoticeDays} days' written notice${terms.subjectToApplicableLegislation ? " and applicable legislation" : ""}.`,
+      terms.supportForRegisteredUsers ? "Support applies to registered business users." : "Supported users are agreed separately.",
+      "Monthly remote support hours are allocated according to the selected package.",
+      allocation.appliesDuringNormalBusinessHours ? "Included remote support hours apply during normal business hours." : "Support hours apply at agreed times.",
+      allocation.unusedHoursCarryOver ? "Unused remote support hours carry over." : "Unused remote support hours do not carry over.",
+      `Additional remote support hours are charged at the published standard rate of ${formatRand(allocation.additionalRemoteRatePerHour)} per hour, billed in ${allocation.additionalRemoteBillingIncrementMinutes}-minute increments.`,
+      "Additional support hours and services require prior customer approval before work begins.",
+      terms.assessmentBeforeActivation ? "Subscription activation is subject to an initial IT assessment." : "An initial IT assessment is optional.",
+      terms.userCountChangesMayChangePackage ? "Changes to supported user numbers may require a package adjustment." : "Package changes are agreed individually.",
+      terms.acceptanceSubjectToCapacity ? "Subscription acceptance is subject to available technician capacity." : "Subscription acceptance is confirmed after assessment."
+    ];
+    const list = document.getElementById("subscription-terms-list");
+    if (list) lines.forEach((line) => list.append(makeElement("li", "", line)));
+    const note = document.getElementById("terms-provisional-note");
+    if (note) {
+      note.hidden = !terms.provisionalUntilApprovedAndLegallyReviewed;
+    }
+  };
+
+  const renderBusinessHours = (businessHours) => {
+    const target = document.getElementById("business-hours-list");
+    if (!target) return;
     businessHours.forEach((row) => {
       const line = makeElement("div", "hours-row");
       line.append(makeElement("dt", "", row.period), makeElement("dd", "", row.hours));
-      hoursTarget?.append(line);
-    });
-    rates.forEach((row) => {
-      const line = makeElement("div", "rate-row");
-      line.append(makeElement("dt", "", row.period), makeElement("dd", "", row.rate));
-      ratesTarget?.append(line);
+      target.append(line);
     });
   };
 
   const addStructuredData = (packages) => {
     const publicUrl = "https://www.compusoft.co.za/monthly-packages/";
     const offers = packages.map((packageInfo) => {
+      const users = packageInfo.users === "1" ? "1 registered user" : `${packageInfo.users} registered users`;
+      const remoteHours = packageInfo.monthlyRemoteHours === null
+        ? "Remote support hours by agreement."
+        : `Includes ${packageInfo.monthlyRemoteHours} remote support hours per month.`;
       const offer = {
         "@type": "Offer",
         name: packageInfo.name,
-        description: `Monthly business IT support for ${packageInfo.users}. Routine remote support for registered business users during normal business hours.`,
+        description: `Monthly business IT support for ${users}. ${remoteHours}`,
         url: `${publicUrl}#package-${packageInfo.id}`
       };
       if (packageInfo.price !== null) {
@@ -125,10 +171,11 @@
           unitText: "month"
         };
       } else {
-        offer.description += " Custom quotation; remote support hours are by agreement.";
+        offer.description += " Custom quotation.";
       }
       return offer;
     });
+    const pageDescription = document.querySelector('meta[name="description"]')?.content || "";
     const structuredData = {
       "@context": "https://schema.org",
       "@graph": [
@@ -137,7 +184,7 @@
           "@id": `${publicUrl}#service`,
           name: "Monthly Business IT Support Packages",
           serviceType: "Business IT support",
-          description: "Professional monthly remote IT support for businesses in Somerset West, Strand, Gordon's Bay and the Helderberg, with user-based pricing and predictable monthly costs.",
+          description: "Professional monthly remote IT support for businesses in Somerset West, Strand, Gordon's Bay and the Helderberg, with user-based pricing and allocated support hours.",
           provider: {
             "@type": "ComputerRepair",
             name: "CompuSoft Computer Support",
@@ -157,7 +204,7 @@
           "@id": `${publicUrl}#webpage`,
           url: publicUrl,
           name: "Monthly Business IT Support Packages | CompuSoft Somerset West",
-          description: "Affordable monthly business IT support in Somerset West, Strand and Gordon's Bay. Unlimited remote IT assistance with predictable monthly pricing from R699.",
+          description: pageDescription,
           inLanguage: "en-ZA",
           mainEntity: { "@id": `${publicUrl}#service` }
         },
@@ -184,11 +231,13 @@
     .then((config) => {
       const grid = document.getElementById("package-grid");
       if (grid) {
-        config.packages.forEach((packageInfo) => grid.append(renderPackageCard(packageInfo)));
+        config.packages.forEach((packageInfo) => grid.append(renderPackageCard(packageInfo, config.whatsappNumber)));
         grid.setAttribute("aria-busy", "false");
       }
-      renderTerms(config.terms);
-      renderHours(config.businessHours, config.afterHoursRates);
+      renderComparison(config.packages);
+      renderAllocation(config.supportAllocation);
+      renderTerms(config.terms, config.supportAllocation);
+      renderBusinessHours(config.businessHours);
       addStructuredData(config.packages);
     })
     .catch(() => {
