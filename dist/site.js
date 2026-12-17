@@ -247,10 +247,10 @@
       keepalive: true,
     }).then(async (response) => {
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || 'The request was not saved. Please use the email form to contact CompuSoft.');
-      status.textContent = 'Quote request saved. Use the email form to send your request to CompuSoft.';
+      if (!response.ok) throw new Error(result.error || 'The request was not saved. Please use the email form to get in touch directly.');
+      status.textContent = 'Quote request saved. Use the email form so I can follow up with you directly.';
     }).catch((error) => {
-      status.textContent = `${error.message} Please use the email form to contact CompuSoft.`;
+      status.textContent = `${error.message} Please use the email form to get in touch directly.`;
     }).finally(() => {
       requestButton.disabled = false;
     });

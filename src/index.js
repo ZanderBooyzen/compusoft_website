@@ -117,7 +117,7 @@ export default {
       const allowedPackages = new Set(['Small Business Monthly Support']);
       if (!name || !message) return json({ error: 'Please provide your first name and describe the problem.' }, 400);
       if (monthlyPackage && !allowedPackages.has(monthlyPackage)) return json({ error: 'Please select a valid monthly support package.' }, 400);
-      if (monthlyPackage && !businessSize) return json({ error: 'Please tell us how many people or computers need support.' }, 400);
+      if (monthlyPackage && !businessSize) return json({ error: 'Please enter an approximate number of people or computers in your business.' }, 400);
       if (!email && !phone) return json({ error: 'Please provide an email address or phone number.' }, 400);
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: 'Please enter a valid email address.' }, 400);
       if (phone && !/^[+()\d][+()\d .-]{5,39}$/.test(phone)) return json({ error: 'Please enter a valid phone number.' }, 400);
